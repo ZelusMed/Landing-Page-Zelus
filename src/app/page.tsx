@@ -1,11 +1,15 @@
 "use client";
 
+import Image from "next/image";
+
 import { Button } from "@/components/ui/button";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { FlickeringGrid } from "@/components/ui/flickering-grid";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
-import { Meteors } from "@/components/ui/meteors";
+import { InteractiveGridPattern } from "@/components/ui/interactive-grid-pattern";
+import { RetroGrid } from "@/components/ui/retro-grid";
+
 import { Marquee } from "@/components/ui/marquee";
 import { MagicCard } from "@/components/ui/magic-card";
 import { TextReveal } from "@/components/ui/text-reveal";
@@ -13,7 +17,7 @@ import { WordRotate } from "@/components/ui/word-rotate";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { Ripple } from "@/components/ui/ripple";
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
-import { MoveRight, CheckCircle2, CalendarClock, MessageSquare, HeartPulse, Clock, Sparkles, UserCheck, XCircle, Users, Headphones, BarChart3, Shield, Zap } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 const reviews = [
@@ -53,22 +57,22 @@ const features = [
   {
     title: "Atendimento humanizado e natural",
     description: "Nada de bots engessados. O agente entende contexto, conversa com naturalidade e responde com agilidade, como um humano faria.",
-    icon: <MessageSquare className="w-6 h-6 text-primary" />,
+    icon: <span className="text-2xl leading-none" role="img" aria-label="chat">💬</span>,
   },
   {
     title: "Lembretes automáticos",
     description: "Você e seu paciente recebem lembretes automáticos da consulta quando agendada, remarcada ou cancelada. Reduza faltas imediatamente.",
-    icon: <CalendarClock className="w-6 h-6 text-primary" />,
+    icon: <span className="text-2xl leading-none" role="img" aria-label="calendar">📅</span>,
   },
   {
     title: "Ouve áudios e vê imagens",
     description: "A IA transcrita áudios e interpreta imagens enviadas pelo paciente, garantindo que nenhuma informação seja perdida.",
-    icon: <Headphones className="w-6 h-6 text-primary" />,
+    icon: <span className="text-2xl leading-none" role="img" aria-label="headphones">🎧</span>,
   },
   {
     title: "Relatórios e métricas em tempo real",
     description: "Dashboard completo com taxas de conversão, tempos de resposta e volume de atendimentos. Decisões baseadas em dados.",
-    icon: <BarChart3 className="w-6 h-6 text-primary" />,
+    icon: <span className="text-2xl leading-none" role="img" aria-label="chart">📊</span>,
   },
 ];
 
@@ -116,9 +120,8 @@ export default function Home() {
 
       {/* NAVEGAÇÃO */}
       <nav className="fixed top-0 left-0 right-0 z-50 py-4 px-6 lg:px-12 flex items-center justify-between bg-white/70 dark:bg-zinc-950/70 backdrop-blur-md border-b border-zinc-200/50 dark:border-white/10">
-        <div className="flex items-center gap-2 font-display font-bold text-2xl text-primary">
-          <HeartPulse className="w-8 h-8" />
-          Zelus
+        <div className="flex items-center gap-2">
+          <Image src="/logo-zelus.png" alt="Zelus" width={140} height={40} className="h-9 w-auto" priority />
         </div>
         <div className="hidden md:flex items-center space-x-8 text-sm font-medium text-foreground/80">
           <a href="#como-funciona" className="hover:text-primary transition-colors">Como funciona</a>
@@ -134,24 +137,24 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden px-6 lg:px-12 flex flex-col items-center justify-center text-center">
-        <AnimatedGridPattern
-          numSquares={30}
-          maxOpacity={0.05}
-          duration={3}
-          repeatDelay={1}
+        <InteractiveGridPattern
+          width={40}
+          height={40}
           className={cn(
             "[mask-image:radial-gradient(800px_circle_at_center,white,transparent)]",
-            "inset-x-0 inset-y-[-30%] h-[150%] skew-y-12"
+            "inset-x-0 inset-y-[-30%] h-[150%] skew-y-12 opacity-30 dark:opacity-20"
           )}
+          squares={[20, 20]}
+          squaresClassName="hover:fill-primary/20"
         />
 
         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary mb-8 animate-in fade-in slide-in-from-bottom-6 duration-700 backdrop-blur-sm">
-          <Sparkles className="w-4 h-4 mr-2" />
+          <span className="text-base mr-2" role="img" aria-label="sparkles">✨</span>
           <AnimatedShinyText shimmerWidth={150}>O Copiloto da Jornada do Paciente</AnimatedShinyText>
         </div>
 
         <h1 className="font-display max-w-4xl text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
-          Seu novo secretário no WhatsApp com <span className="text-primary relative inline-block">Inteligência Artificial<Meteors number={15} /></span>
+          Seu novo secretário no WhatsApp com <span className="text-primary relative inline-block">Inteligência Artificial</span>
         </h1>
 
         <p className="mt-6 max-w-2xl text-lg md:text-xl text-muted-foreground font-medium animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300 text-balance">
@@ -162,7 +165,7 @@ export default function Home() {
           <ShimmerButton background="#008959" className="h-14 px-8 text-base">
             <span className="whitespace-pre-wrap text-center font-medium leading-none tracking-tight text-white flex items-center gap-2">
               Transformar minha recepção
-              <MoveRight className="w-5 h-5" />
+              <span className="text-xl leading-none">👉</span>
             </span>
           </ShimmerButton>
           <Button variant="outline" size="lg" className="h-14 px-8 text-base font-medium rounded-full border-zinc-300 dark:border-zinc-800">
@@ -236,9 +239,9 @@ export default function Home() {
 
             <MagicCard gradientColor="rgba(0,137,89,0.1)" className="p-8 shadow-sm rounded-3xl dark:bg-black/40">
               <div className="text-sm font-semibold text-primary mb-2 uppercase tracking-wide">Agilidade</div>
-              <div className="text-5xl font-display font-bold text-foreground mb-4"><NumberTicker value={5} /> dias</div>
+              <div className="text-5xl font-display font-bold text-foreground mb-4"><NumberTicker value={10} /> dias</div>
               <p className="text-xl font-bold mb-2">Rápida implementação</p>
-              <p className="text-base text-muted-foreground">Sua recepção turbinada e com um novo funil em até 5 dias úteis.</p>
+              <p className="text-base text-muted-foreground">Sua recepção turbinada e com um novo funil em até 10 dias úteis.</p>
             </MagicCard>
           </div>
 
@@ -256,11 +259,11 @@ export default function Home() {
                   Receção Tradicional
                 </div>
                 <ul className="space-y-4">
-                  <li className="flex items-start gap-4 text-muted-foreground"><Clock className="w-5 h-5 mt-1 shrink-0" /> <span className="text-lg"><strong>200 leads chegam</strong> no WhatsApp</span></li>
-                  <li className="flex items-start gap-4 text-destructive"><Clock className="w-5 h-5 mt-1 shrink-0" /> <span className="text-lg"><strong>80 leads perdidos</strong> por demora na resposta</span></li>
-                  <li className="flex items-start gap-4 text-muted-foreground"><Clock className="w-5 h-5 mt-1 shrink-0" /> <span className="text-lg">120 atendidos manualmente (exaustivo)</span></li>
-                  <li className="flex items-start gap-4 text-muted-foreground"><Clock className="w-5 h-5 mt-1 shrink-0" /> <span className="text-lg">30 agendamentos sem garantia</span></li>
-                  <li className="flex items-start gap-4 text-destructive font-semibold"><Clock className="w-5 h-5 mt-1 shrink-0" /> <span className="text-lg">9 faltas (30% de no-show)</span></li>
+                  <li className="flex items-start gap-4 text-muted-foreground"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="clock">⏱️</span> <span className="text-lg"><strong>200 leads chegam</strong> no WhatsApp</span></li>
+                  <li className="flex items-start gap-4 text-destructive"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="clock">⏱️</span> <span className="text-lg"><strong>80 leads perdidos</strong> por demora na resposta</span></li>
+                  <li className="flex items-start gap-4 text-muted-foreground"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="clock">⏱️</span> <span className="text-lg">120 atendidos manualmente (exaustivo)</span></li>
+                  <li className="flex items-start gap-4 text-muted-foreground"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="clock">⏱️</span> <span className="text-lg">30 agendamentos sem garantia</span></li>
+                  <li className="flex items-start gap-4 text-destructive font-semibold"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="clock">⏱️</span> <span className="text-lg">9 faltas (30% de no-show)</span></li>
                   <li className="flex items-start gap-4 text-foreground font-bold text-xl pt-4 border-t border-zinc-100 dark:border-zinc-800">
                     = 21 consultas concluídas
                   </li>
@@ -269,15 +272,15 @@ export default function Home() {
 
               <div className="space-y-6 relative">
                 <div className="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full font-bold mb-4 shadow-sm border border-primary/20">
-                  <Sparkles className="w-4 h-4 mr-2" />
+                  <span className="text-base mr-2" role="img" aria-label="sparkles">✨</span>
                   Com Zelus + Sua Recepção
                 </div>
                 <ul className="space-y-4 block">
-                  <li className="flex items-start gap-4 text-foreground font-medium"><CheckCircle2 className="w-6 h-6 mt-1 text-primary shrink-0" /> <span className="text-lg"><strong>200 leads chegam</strong> no WhatsApp</span></li>
-                  <li className="flex items-start gap-4 text-foreground font-medium"><CheckCircle2 className="w-6 h-6 mt-1 text-primary shrink-0" /> <span className="text-lg"><strong>200 leads atendidos automaticamente</strong></span></li>
-                  <li className="flex items-start gap-4 text-foreground font-medium"><CheckCircle2 className="w-6 h-6 mt-1 text-primary shrink-0" /> <span className="text-lg">80 identificados como alta intenção pela IA</span></li>
-                  <li className="flex items-start gap-4 text-foreground font-medium"><CheckCircle2 className="w-6 h-6 mt-1 text-primary shrink-0" /> <span className="text-lg">50 agendamentos confirmados e pagos</span></li>
-                  <li className="flex items-start gap-4 text-foreground font-medium"><CheckCircle2 className="w-6 h-6 mt-1 text-primary shrink-0" /> <span className="text-lg">5 faltas apenas (10% de no-show)</span></li>
+                  <li className="flex items-start gap-4 text-foreground font-medium"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="check">✅</span> <span className="text-lg"><strong>200 leads chegam</strong> no WhatsApp</span></li>
+                  <li className="flex items-start gap-4 text-foreground font-medium"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="check">✅</span> <span className="text-lg"><strong>200 leads atendidos automaticamente</strong></span></li>
+                  <li className="flex items-start gap-4 text-foreground font-medium"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="check">✅</span> <span className="text-lg">80 identificados como alta intenção pela IA</span></li>
+                  <li className="flex items-start gap-4 text-foreground font-medium"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="check">✅</span> <span className="text-lg">50 agendamentos confirmados e pagos</span></li>
+                  <li className="flex items-start gap-4 text-foreground font-medium"><span className="text-xl leading-none mt-1 shrink-0" role="img" aria-label="check">✅</span> <span className="text-lg">5 faltas apenas (10% de no-show)</span></li>
                   <li className="flex items-start gap-4 text-primary font-bold text-2xl pt-4 border-t border-zinc-100 dark:border-zinc-800">
                     = 45 consultas realizadas
                   </li>
@@ -333,7 +336,7 @@ export default function Home() {
 
             <div className="flex-1 space-y-6 relative z-10">
               <div className="inline-flex items-center px-4 py-2 bg-primary/20 text-primary rounded-full font-bold mb-4 shadow-sm">
-                <UserCheck className="w-5 h-5 mr-2" />
+                <span className="text-lg leading-none mr-2" role="img" aria-label="user">👤</span>
                 Controle 100% Seu
               </div>
               <h2 className="font-display text-4xl md:text-5xl font-bold leading-tight">
@@ -343,9 +346,9 @@ export default function Home() {
                 Nós configuramos a IA para seguir <strong className="text-foreground">exatamente a sua linguagem e os seus direcionamentos</strong>. Ela não inventa informações e não sai do script. E a qualquer momento, sua equipe pode assumir a conversa no WhatsApp sem interromper a fluidez do atendimento.
               </p>
               <ul className="space-y-4 pt-4">
-                <li className="flex items-center gap-3 text-lg font-medium"><CheckCircle2 className="w-6 h-6 text-primary" /> Linguagem personalizada (emoji, gírias, ou formal)</li>
-                <li className="flex items-center gap-3 text-lg font-medium"><CheckCircle2 className="w-6 h-6 text-primary" /> Só oferece o que você permite</li>
-                <li className="flex items-center gap-3 text-lg font-medium"><CheckCircle2 className="w-6 h-6 text-primary" /> Dashboard com histórico total das conversas</li>
+                <li className="flex items-center gap-3 text-lg font-medium"><span className="text-xl leading-none" role="img" aria-label="check">✅</span> Linguagem personalizada (emoji, gírias, ou formal)</li>
+                <li className="flex items-center gap-3 text-lg font-medium"><span className="text-xl leading-none" role="img" aria-label="check">✅</span> Só oferece o que você permite</li>
+                <li className="flex items-center gap-3 text-lg font-medium"><span className="text-xl leading-none" role="img" aria-label="check">✅</span> Dashboard com histórico total das conversas</li>
               </ul>
             </div>
           </div>
@@ -353,8 +356,18 @@ export default function Home() {
       </section>
 
       {/* FEATURES SECTION */}
-      <section className="py-24 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200/50 dark:border-white/5">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <section className="relative py-24 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200/50 dark:border-white/5 overflow-hidden">
+        <AnimatedGridPattern
+          numSquares={30}
+          maxOpacity={0.05}
+          duration={3}
+          repeatDelay={1}
+          className={cn(
+            "[mask-image:radial-gradient(800px_circle_at_left_center,white,transparent)]",
+            "absolute inset-0 h-full w-full pointer-events-none"
+          )}
+        />
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="flex flex-col md:flex-row gap-16 items-center">
 
             <div className="flex-1 space-y-8">
@@ -380,31 +393,26 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex-1 w-full bg-white dark:bg-zinc-900 rounded-[3rem] border border-zinc-200/50 dark:border-white/10 p-2 shadow-2xl relative overflow-hidden group min-h-[500px] flex items-center justify-center">
-              {/* Visual representation of an AI Chat / Dashboard */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10 pointer-events-none" />
-              <div className="w-[80%] bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xl z-10 flex flex-col gap-4">
+            <div className="flex-1 w-full relative">
+              <div className="relative w-full bg-gradient-to-br from-zinc-100 via-zinc-50 to-white dark:from-zinc-900 dark:via-zinc-950 dark:to-black rounded-[3rem] border border-zinc-200/60 dark:border-white/10 shadow-2xl overflow-hidden">
+                {/* Decorative glow effects */}
+                <div className="absolute top-0 right-0 w-40 h-40 bg-primary/15 blur-3xl rounded-full pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-56 h-56 bg-primary/10 blur-3xl rounded-full pointer-events-none" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(0,137,89,0.06),transparent_60%)] pointer-events-none" />
 
-                <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
-                  <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white"><HeartPulse className="w-5 h-5" /></div>
-                  <div>
-                    <p className="font-bold text-sm">Zelus AI</p>
-                    <p className="text-xs text-primary font-medium flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-primary animate-pulse" /> Online agora</p>
+                {/* Phone image — pushed down so bottom is clipped flush by overflow-hidden */}
+                <div className="relative z-10 flex justify-center pt-12 px-10 md:pt-16 md:px-14">
+                  <div className="w-full max-w-[380px] mb-[-30px]">
+                    <Image
+                      src="/chat-zelus.png"
+                      alt="Conversa real da Zelus no WhatsApp"
+                      width={760}
+                      height={950}
+                      unoptimized
+                      className="block w-full h-auto drop-shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
+                    />
                   </div>
                 </div>
-
-                <div className="space-y-4">
-                  <div className="bg-zinc-200 dark:bg-zinc-800 rounded-2xl rounded-tl-sm p-3 max-w-[85%] self-start text-sm">
-                    Olá, Dr. Marcelo. Temos 5 novos agendamentos confirmados para amanhã.
-                  </div>
-                  <div className="bg-primary text-white rounded-2xl rounded-tr-sm p-3 max-w-[85%] self-end ml-auto text-sm">
-                    Ótimo. Alguma pendência ou falta?
-                  </div>
-                  <div className="bg-zinc-200 dark:bg-zinc-800 rounded-2xl rounded-tl-sm p-3 max-w-[85%] self-start text-sm">
-                    Nenhuma! Todos enviaram os comprovantes. Eu já fiz o follow-up nos leads antigos e reativei 2 contatos. 🚀
-                  </div>
-                </div>
-
               </div>
             </div>
 
@@ -414,6 +422,7 @@ export default function Home() {
 
       {/* DIFERENCIAÇÃO E SUPORTE */}
       <section className="py-24 bg-white dark:bg-black relative overflow-hidden border-t border-zinc-200/50 dark:border-white/5">
+        <RetroGrid className="opacity-20 pointer-events-none" />
         <DotPattern className="opacity-50" width={20} height={20} cx={1} cy={1} cr={1} />
 
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
@@ -432,26 +441,26 @@ export default function Home() {
             <div className="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/10 rounded-3xl p-8 relative overflow-hidden">
               <div className="absolute top-0 inset-x-0 h-1 bg-destructive/50" />
               <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 text-destructive">
-                <XCircle className="w-6 h-6" /> Bot Tradicional
+                <span className="text-2xl leading-none" role="img" aria-label="x">❌</span> Bot Tradicional
               </h3>
               <ul className="space-y-4">
-                <li className="flex items-start gap-3 text-muted-foreground"><XCircle className="w-5 h-5 shrink-0 mt-0.5 opacity-50" /> Frustra o paciente com menus engessados</li>
-                <li className="flex items-start gap-3 text-muted-foreground"><XCircle className="w-5 h-5 shrink-0 mt-0.5 opacity-50" /> Não entende áudios ou intenções reais</li>
-                <li className="flex items-start gap-3 text-muted-foreground"><XCircle className="w-5 h-5 shrink-0 mt-0.5 opacity-50" /> Abandona o lead no meio da conversa</li>
-                <li className="flex items-start gap-3 text-muted-foreground"><XCircle className="w-5 h-5 shrink-0 mt-0.5 opacity-50" /> Foca apenas em tirar dúvidas básicas</li>
+                <li className="flex items-start gap-3 text-muted-foreground"><span className="text-xl leading-none shrink-0 mt-0.5" role="img" aria-label="x">❌</span> Frustra o paciente com menus engessados</li>
+                <li className="flex items-start gap-3 text-muted-foreground"><span className="text-xl leading-none shrink-0 mt-0.5" role="img" aria-label="x">❌</span> Não entende áudios ou intenções reais</li>
+                <li className="flex items-start gap-3 text-muted-foreground"><span className="text-xl leading-none shrink-0 mt-0.5" role="img" aria-label="x">❌</span> Abandona o lead no meio da conversa</li>
+                <li className="flex items-start gap-3 text-muted-foreground"><span className="text-xl leading-none shrink-0 mt-0.5" role="img" aria-label="x">❌</span> Foca apenas em tirar dúvidas básicas</li>
               </ul>
             </div>
 
             <div className="bg-primary/5 dark:bg-primary/10 border border-primary/20 rounded-3xl p-8 relative overflow-hidden shadow-[0_0_40px_-10px_rgba(0,137,89,0.3)]">
               <div className="absolute top-0 inset-x-0 h-1 bg-primary" />
               <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 text-primary">
-                <Sparkles className="w-6 h-6" /> O Agente Zelus
+                <span className="text-2xl leading-none" role="img" aria-label="sparkles">✨</span> O Agente Zelus
               </h3>
               <ul className="space-y-4">
-                <li className="flex items-start gap-3 text-foreground font-medium"><CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-primary" /> Diálogo fluído, adaptável e sempre empático</li>
-                <li className="flex items-start gap-3 text-foreground font-medium"><CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-primary" /> Ouve áudios e responde com humanidade</li>
-                <li className="flex items-start gap-3 text-foreground font-medium"><CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-primary" /> Realiza <strong className="text-black dark:text-white">Follow-up ativo</strong> para não perder vendas</li>
-                <li className="flex items-start gap-3 text-foreground font-medium"><CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-primary" /> Foco 100% em conversão e agendamento pago</li>
+                <li className="flex items-start gap-3 text-foreground font-medium"><span className="text-xl leading-none shrink-0 mt-0.5" role="img" aria-label="check">✅</span> Diálogo fluído, adaptável e sempre empático</li>
+                <li className="flex items-start gap-3 text-foreground font-medium"><span className="text-xl leading-none shrink-0 mt-0.5" role="img" aria-label="check">✅</span> Ouve áudios e responde com humanidade</li>
+                <li className="flex items-start gap-3 text-foreground font-medium"><span className="text-xl leading-none shrink-0 mt-0.5" role="img" aria-label="check">✅</span> Realiza <strong className="text-black dark:text-white">Follow-up ativo</strong> para não perder vendas</li>
+                <li className="flex items-start gap-3 text-foreground font-medium"><span className="text-xl leading-none shrink-0 mt-0.5" role="img" aria-label="check">✅</span> Foco 100% em conversão e agendamento pago</li>
               </ul>
             </div>
           </div>
@@ -463,7 +472,7 @@ export default function Home() {
 
             <div className="flex-1 space-y-6 relative z-10">
               <div className="inline-flex items-center px-4 py-2 bg-white/10 rounded-full font-bold mb-4 text-sm tracking-wide uppercase">
-                <Users className="w-4 h-4 mr-2" /> Para o Médico e sua Equipe
+                <span className="text-xl leading-none mr-2" role="img" aria-label="users">👥</span> Para o Médico e sua Equipe
               </div>
               <h2 className="font-display text-4xl md:text-5xl font-bold leading-tight">
                 Você nunca estará sozinho com a IA.
@@ -474,9 +483,9 @@ export default function Home() {
               </div>
 
               <ul className="space-y-3 pt-4 border-t border-white/10">
-                <li className="flex items-center gap-3 text-lg"><CheckCircle2 className="w-5 h-5 text-primary" /> Grupo VIP de suporte no WhatsApp</li>
-                <li className="flex items-center gap-3 text-lg"><CheckCircle2 className="w-5 h-5 text-primary" /> Especialistas reais guiando sua equipe</li>
-                <li className="flex items-center gap-3 text-lg"><CheckCircle2 className="w-5 h-5 text-primary" /> Treinamento completo da recepção</li>
+                <li className="flex items-center gap-3 text-lg"><span className="text-xl leading-none" role="img" aria-label="check">✅</span> Grupo VIP de suporte no WhatsApp</li>
+                <li className="flex items-center gap-3 text-lg"><span className="text-xl leading-none" role="img" aria-label="check">✅</span> Especialistas reais guiando sua equipe</li>
+                <li className="flex items-center gap-3 text-lg"><span className="text-xl leading-none" role="img" aria-label="check">✅</span> Treinamento completo da recepção</li>
               </ul>
             </div>
           </div>
@@ -517,7 +526,7 @@ export default function Home() {
             <ShimmerButton background="#008959" className="h-16 px-10 text-lg mt-4 font-semibold shadow-emerald-900/20">
               <span className="whitespace-pre-wrap text-center leading-none tracking-tight text-white flex items-center gap-3">
                 Agendar uma demonstração
-                <MoveRight className="w-5 h-5" />
+                <span className="text-xl leading-none" role="img" aria-label="arrow right">👉</span>
               </span>
             </ShimmerButton>
           </div>
@@ -527,9 +536,8 @@ export default function Home() {
       {/* FOOTER */}
       <footer className="border-t border-zinc-200/50 dark:border-white/5 py-12 text-center text-sm text-muted-foreground bg-zinc-50 dark:bg-black">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2 font-display font-bold text-xl text-foreground">
-            <HeartPulse className="w-6 h-6 text-primary" />
-            Zelus
+          <div className="flex items-center gap-2">
+            <Image src="/logo-zelus.png" alt="Zelus" width={110} height={32} className="h-7 w-auto" />
           </div>
           <p>Zelus App © 2026. Todos os direitos reservados.</p>
           <div className="flex gap-6">

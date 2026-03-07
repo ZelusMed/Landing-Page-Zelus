@@ -61,4 +61,18 @@
   body {
     @apply bg-background text-foreground;
   }
+  .theme {
+    --animate-grid: grid 15s linear infinite;
+  }
+}
+
+@theme inline {
+  @keyframes grid {
+  0% {
+    transform: translateY(-50%);
+    }
+  100% {
+    transform: translateY(0);
+    }
+  }
 }

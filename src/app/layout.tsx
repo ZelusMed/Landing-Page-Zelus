@@ -11,7 +11,11 @@ export const metadata: Metadata = {
   title: "Zelus | O Copiloto da Jornada do Paciente",
   description: "Seu novo secretário no WhatsApp com Inteligência Artificial. Agenda, remarca, cancela, envia lembretes e responde pacientes 24h por dia.",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "64x64" },
+      { url: "/icon.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   }
 };
 
