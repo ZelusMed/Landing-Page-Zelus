@@ -150,11 +150,29 @@ export default function Home() {
 
         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary mb-8 animate-in fade-in slide-in-from-bottom-6 duration-700 backdrop-blur-sm">
           <span className="text-base mr-2" role="img" aria-label="sparkles">✨</span>
-          <AnimatedShinyText shimmerWidth={150}>O Copiloto da Jornada do Paciente</AnimatedShinyText>
+          <AnimatedShinyText shimmerWidth={150}>Faça como dezenas de clínicas</AnimatedShinyText>
         </div>
 
-        <h1 className="font-display max-w-4xl text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
-          Seu novo secretário no WhatsApp com <span className="text-primary relative inline-block">Inteligência Artificial</span>
+        <h1 className="font-display max-w-5xl text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground flex flex-col items-center animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
+          <WordRotate
+            words={[
+              "Aumente o comparecimento",
+              "Aumente suas vendas",
+              "Melhore o atendimento",
+              "Atenda mais rápido"
+            ]}
+            duration={3000}
+            motionProps={{
+              initial: { opacity: 0, filter: "blur(8px)" },
+              animate: { opacity: 1, filter: "blur(0px)" },
+              exit: { opacity: 0, filter: "blur(8px)" },
+              transition: { duration: 0.5, ease: "easeInOut" }
+            }}
+            className="text-center block text-foreground px-4 xl:px-0"
+          />
+          <span className="block mt-1 sm:mt-2">
+            com a <span className="bg-gradient-to-r from-emerald-400 via-primary to-emerald-600 dark:from-emerald-300 dark:via-primary dark:to-emerald-500 text-transparent bg-clip-text relative inline-block drop-shadow-sm">Zelus</span>
+          </span>
         </h1>
 
         <p className="mt-6 max-w-2xl text-lg md:text-xl text-muted-foreground font-medium animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300 text-balance">
